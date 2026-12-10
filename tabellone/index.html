@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <title>Prototipo Tabellone | Good Mobility</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabellone treno LED</title>
+<meta name="claude:search" content="Simulatore di tabellone ferroviario a matrice di LED arancioni per la linea Milano Cadorna – Saronno – Varese – Laveno. Mostra ora corrente, orario e numero del treno RE1 o R22, destinazione, fermate che scorrono, stato e l'occupazione di ogni carrozza in verde, giallo e rosso, con una carrozza privacy arancione. Riceve i dati in JSON da un backend o li genera a caso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6e4e0,#131416);--ink:light-dark(#1b1c1e,#e9e8e4);--mut:light-dark(#5d5f63,#9a9ca0);--pan:light-dark(#fff,#1d1f22);--line:light-dark(#cfccc6,#2f3236);--acc:#ff8c1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px}
+.case{background:linear-gradient(#45484d,#2a2c30);padding:clamp(8px,1.6vw,18px);border-radius:6px;box-shadow:0 18px 40px #0006,inset 0 1px 0 #ffffff30}
+.case canvas{display:block;width:100%;aspect-ratio:8/3;background:#0a0604;border-radius:2px;box-shadow:inset 0 0 0 2px #000}
+.hang{display:flex;justify-content:space-between;padding:0 12%}.hang i{width:6px;height:28px;background:linear-gradient(90deg,#666,#aaa,#555)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.leg li{display:flex;align-items:center;gap:8px}.leg b{width:14px;height:14px;border-radius:3px}
+#note{color:var(--mut);font-size:14px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:18px}
+pre,textarea{font:13px/1.45 ui-monospace,Menlo,monospace}
+pre{overflow-x:auto;margin:0;white-space:pre}
+textarea{width:100%;min-height:300px;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#1a0d00;font-weight:700}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#err{color:#d22;font-size:14px;min-height:1.4em;margin:0}
+p{max-width:70ch}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Prototipo Tabellone Banchina | Good Mobility</h1>
+  <div class="hang" aria-hidden="true"><i></i><i></i></div>
+  <div class="case"><canvas id="led" role="img" aria-label="Tabellone del treno in partenza"></canvas></div>
+  <ul class="leg">
+    <li><b style="background:#3dff6e"></b>Carrozza libera</li>
+    <li><b style="background:#ffd91a"></b>Mediamente affollata</li>
+    <li><b style="background:#ff2d1f"></b>Affollata</li>
+    <li><b style="background:#ff8c1a"></b>Carrozza privacy</li>
+  </ul>
+  <p id="note" aria-live="polite"></p>
+</div>
+<div class="band grid" id="admin" hidden>
+  <section class="pan">
+    <h2>Collegamento al backend</h2>
+    <p>Apri la pagina con <code>?api=URL</code> (es. <code>?api=/api/treno&amp;ogni=10</code>): la pagina legge quel JSON ogni <code>ogni</code> secondi (predefinito 15). Per push via WebSocket/SSE chiama <code>window.tabellone.set(dati)</code>. Senza <code>?api</code> i treni arrivano da <code>trenoCasuale()</code> in <code>generatore.js</code>, uno nuovo ogni 20 secondi. Colori ammessi: <code>arancione</code>, <code>verde</code>, <code>rosso</code>, <code>giallo</code>.</p>
+<pre>{
+  "treni": [{
+    "ora": "14:35", "categoria": "RE1", "numero": "20",
+    "destinazione": "Milano Cadorna",
+    "fermate": ["Cittiglio", "Gemonio", "..."],
+    "ritardo": 0,            // minuti: 0 verde, ≤10 giallo, >10 rosso
+    "stato": "In orario",    // facoltativo, sostituisce il testo automatico
+    "colore_stato": "verde", // facoltativo
+    "lampeggia": false,      // facoltativo, fa lampeggiare lo stato
+    "alternativa": "Segue RE1 70 delle 15:05", // facoltativo, in giallo accanto allo stato
+    "colore": "arancione",   // facoltativo, colore delle righe del treno
+    "carrozze": ["verde", "giallo", "arancione", "rosso"]
+  }]
+}</pre>
+  </section>
+  <section class="pan">
+    <h2>Prova i dati</h2>
+    <div class="btns"><button id="rnd">Nuovo treno casuale</button></div>
+    <label for="json" style="font-size:14px;color:var(--mut)">JSON mostrato sul tabellone</label>
+    <textarea id="json" spellcheck="false"></textarea>
+    <p id="err" role="alert"></p>
+    <div class="btns"><button class="pri" id="apply">Applica</button></div>
+  </section>
+</div>
+<script src="generatore.js"></script>
+<script>
+{
+const W=192,H=72;
+const COL={arancione:'#ff8c1a',verde:'#3dff6e',rosso:'#ff2d1f',giallo:'#ffd91a'},IDX=['','arancione','verde','rosso','giallo'];
+// font 5x7 a righe, bit 16 = colonna sinistra
+const F={A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[28,18,17,17,17,18,28],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[14,4,4,4,4,4,14],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,17,25,21,19,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,21,10],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],
+0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],3:[31,2,4,2,1,17,14],4:[2,6,10,18,31,2,2],5:[31,16,30,1,1,17,14],6:[6,8,16,30,17,17,14],7:[31,1,2,4,8,8,8],8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,2,12],
+' ':[0,0,0,0,0,0,0],'.':[0,0,0,0,0,12,12],',':[0,0,0,0,12,4,8],':':[0,12,12,0,12,12,0],'-':[0,0,0,14,0,0,0],"'":[12,4,8,0,0,0,0],'/':[0,1,2,4,8,16,0],'(':[2,4,8,8,8,4,2],')':[8,4,2,2,2,4,8],'!':[4,4,4,4,4,0,4],'?':[14,17,1,2,4,0,4],'+':[0,4,4,31,4,4,0],'"':[10,10,0,0,0,0,0],'&':[12,18,20,8,21,18,13],'%':[24,25,2,4,8,19,3],'*':[0,4,21,14,21,4,0]};
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`]/g,"'").toUpperCase();
+const gl=c=>F[c]||F['?'];
+const span=c=>{if(c===' ')return{l:0,w:2};const m=gl(c).reduce((a,b)=>a|b,0);let l=0,r=4;while(l<4&&!(m&16>>l))l++;while(r>l&&!(m&16>>r))r--;return{l,w:r-l+1}};
+const measure=(s,k)=>[...s].reduce((a,c)=>a+(span(c).w+1)*k,0)-k;
+const buf=new Uint8Array(W*H);let t=0;
+const ci=c=>Math.max(1,IDX.indexOf(c));
+
+function put(s,x,y,c,k,x0,x1){
+  for(const ch of s){const g=gl(ch),{l,w}=span(ch);
+    for(let r=0;r<7;r++)for(let j=0;j<w;j++)if(g[r]&16>>(l+j))
+      for(let a=0;a<k;a++)for(let b=0;b<k;b++){const px=x+j*k+a,py=y+r*k+b;if(px>=x0&&px<=x1&&py>=0&&py<H)buf[py*W+px]=c}
+    x+=(w+1)*k;if(x>x1)break}
+}
+// testo statico se ci sta, altrimenti scorre da destra
+function line(str,x0,x1,y,color,k=1,o={}){
+  const s=norm(str);if(!s||(o.blink&&Math.floor(t/500)%2))return;
+  const w=measure(s,k),room=x1-x0+1;let x;
+  if(w<=room)x=o.align==='c'?x0+(room-w>>1):o.align==='r'?x1-w+1:x0;
+  else x=x1+1-Math.floor(t/30)%(room+w+16);
+  put(s,x,y,ci(color),k,x0,x1);
+}
+// carrozze: blocchi colorati con la fascia dei finestrini spenta, numero sotto
+function cars(list,y,h){
+  const n=list.length;if(!n)return;
+  const gap=2,cw=Math.floor((W-gap*(n-1))/n),x0=W-(cw*n+gap*(n-1))>>1;
+  list.forEach((c,i)=>{const x=x0+i*(cw+gap),v=ci(c);
+    for(let yy=0;yy<h;yy++)for(let xx=0;xx<cw;xx++){
+      const corner=(yy===0||yy===h-1)&&(xx===0||xx===cw-1),win=yy>=2&&yy<=4&&xx>1&&xx<cw-2&&xx%4!==1;
+      if(!corner&&!win)buf[(y+yy)*W+x+xx]=v}
+    line(String(i+1),x,x+cw-1,y+h+3,'arancione',1,{align:'c'});
+  });
+}
+function stato(a){
+  const r=+a.ritardo||0;
+  const d=r>0?{testo:`Ritardo ${r}'`,colore:r>10?'rosso':'giallo'}:{testo:'In orario',colore:'verde'};
+  return{testo:a.stato||d.testo,colore:a.colore_stato||(a.stato?'arancione':d.colore),lampeggia:a.lampeggia};
+}
+const clock=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getHours())+(d.getSeconds()%2?' ':':')+p(d.getMinutes())};
+
+let data={};
+function compose(){
+  buf.fill(0);
+  const a=Array.isArray(data.treni)?data.treni[0]:null;
+  line(clock(),150,W-1,1,'arancione',1,{align:'r'});
+  if(!a){line('Nessun treno in partenza',0,W-1,24,'arancione');return}
+  line([a.ora,a.categoria,a.numero].filter(Boolean).join('  '),0,146,1,a.colore);
+  line(a.destinazione,0,W-1,10,a.colore,2);
+  if(Array.isArray(a.fermate)&&a.fermate.length)line('Ferma a: '+a.fermate.join(' - '),0,W-1,27,a.colore);
+  const s=stato(a),sw=Math.min(W,measure(norm(s.testo),1)+6);line(s.testo,0,a.alternativa?sw-1:W-1,37,s.colore,1,{blink:s.lampeggia});
+  if(a.alternativa)line(a.alternativa,sw,W-1,37,'giallo');
+  if(Array.isArray(a.carrozze))cars(a.carrozze.slice(0,12),48,11);
+}
+
+const cv=document.getElementById('led'),ctx=cv.getContext('2d');let p,py,bg,spr;
+function resize(){
+  const d=devicePixelRatio||1;cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.width*H/W);p=cv.width/W;py=cv.height/H;
+  bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const g=bg.getContext('2d');
+  g.fillStyle='#0a0604';g.fillRect(0,0,bg.width,bg.height);g.fillStyle='#2a1a10';
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){g.beginPath();g.arc((x+.5)*p,(y+.5)*py,p*.34,0,7);g.fill()}
+  spr=IDX.map(k=>{if(!k)return null;const s=Math.ceil(p*3),c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),r=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2),e=Math.min(.9,p*.36/(s/2));
+    r.addColorStop(0,'#fff');r.addColorStop(e*.35,COL[k]);r.addColorStop(e,COL[k]);r.addColorStop(Math.min(.98,e+.04),COL[k]+'55');r.addColorStop(1,COL[k]+'00');x.fillStyle=r;x.fillRect(0,0,s,s);return c});
+}
+const ro=new ResizeObserver(resize);ro.observe(cv);
+let last=0;
+function frame(now){
+  requestAnimationFrame(frame);if(!spr||now-last<33)return;last=now;t=now;compose();
+  ctx.drawImage(bg,0,0);const s=spr[1].width;
+  for(let i=0;i<buf.length;i++)if(buf[i])ctx.drawImage(spr[buf[i]],(i%W+.5)*p-s/2,(Math.floor(i/W)+.5)*py-s/2);
+}
+requestAnimationFrame(frame);
+
+const q=new URLSearchParams(location.search),ADMIN=q.get('info')==='admin';
+// ponytail: solo nasconde il pannello, non è una protezione: chi apre il sorgente vede tutto
+document.getElementById('admin').hidden=!ADMIN;
+const ta=document.getElementById('json'),err=document.getElementById('err'),note=m=>{if(ADMIN)document.getElementById('note').textContent=m};
+function set(d){if(!d||typeof d!=='object'||Array.isArray(d))throw Error('Il JSON deve essere un oggetto');data=d;ta.value=JSON.stringify(d,null,2);err.textContent=''}
+window.tabellone={set};
+document.getElementById('rnd').onclick=()=>set(trenoCasuale());
+document.getElementById('apply').onclick=()=>{try{set(JSON.parse(ta.value))}catch(e){err.textContent='JSON non valido: '+e.message}};
+
+const API=q.get('api'),EVERY=Math.max(2,+q.get('ogni')||15)*1000;
+async function poll(){
+  try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);set(await r.json());note('Backend collegato · aggiornato alle '+new Date().toLocaleTimeString('it-IT'))}
+  catch(e){note('Backend non raggiungibile ('+e.message+'): restano gli ultimi dati')}
+}
+if(API){poll();setInterval(poll,EVERY)}
+else{set(trenoCasuale());setInterval(()=>set(trenoCasuale()),20000);note('Modalità casuale: un nuovo treno ogni 20 secondi. Aggiungi ?api=URL per collegare il backend.')}
+}
+</script>
+</body>
+</html>
