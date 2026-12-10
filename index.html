@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sito in costruzione</title>
+
+  <!-- Favicon (modifica in href="icon_1024.png" se il file si trova nella root invece che in img/) -->
+  <link rel="icon" type="image/png" href="img/icon_1024.png">
+  <link rel="apple-touch-icon" href="img/icon_1024.png">
+
+  <style>
+    /* Tenada non è su Google Fonts: carica il file del font nella cartella /fonts */
+    @font-face {
+      font-family: 'Tenada';
+      src: url('fonts/Tenada-ExtraBold.woff2') format('woff2'),
+           url('fonts/Tenada-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --blu: #345DE3;
+      --verde: #10815F;
+      --testo: #ffffff;
+      --testo-secondario: rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: 'Tenada', system-ui, -apple-system, sans-serif;
+      color: var(--testo);
+      background: linear-gradient(135deg, var(--blu) 0%, var(--verde) 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Sfumature decorative di sfondo */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 420px;
+      height: 420px;
+      background: var(--blu);
+      top: -120px;
+      left: -100px;
+    }
+
+    body::after {
+      width: 420px;
+      height: 420px;
+      background: var(--verde);
+      bottom: -120px;
+      right: -100px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+      padding: 56px 40px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px
