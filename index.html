@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mobilità Pubblica | Good Mobility</title>
+  <title>Good Mobility | Il trasporto pubblico, chiaro</title>
+  <meta name="description" content="Good Mobility: partenze in tempo reale, affollamento delle carrozze e orientamento in stazione, in un'unica app.">
+  <meta name="theme-color" content="#345DE3">
 
   <link rel="icon" type="image/png" href="img/icon_1024.png">
   <link rel="apple-touch-icon" href="img/icon_1024.png">
@@ -11,472 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    @font-face {
-      font-family: 'Tenada';
-      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2210-2@1.0/Tenada.woff2') format('woff2');
-      font-weight: 800;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    :root {
-      --blu: #345DE3;
-      --verde: #10815F;
-      --nero: #111315;
-      --grigio-testo: #454C54;
-      --bordo: #D4D8DD;
-      --sfondo: #F5F6F4;
-      --bianco: #FFFFFF;
-
-      --font-display: 'Tenada', 'IBM Plex Sans', sans-serif;
-      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-      --font-mono: 'IBM Plex Mono', monospace;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--sfondo);
-      color: var(--nero);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Banda superiore bicolore stile segnaletica */
-    .transit-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      height: 6px;
-      width: 100%;
-    }
-
-    .transit-bar span:first-child { background: var(--blu); }
-    .transit-bar span:last-child { background: var(--verde); }
-
-    .container {
-      width: 100%;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* --- HEADER --- */
-    header {
-      background: var(--bianco);
-      border-bottom: 2px solid var(--nero);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-bar {
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .logo-link {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-    }
-
-    .logo-long {
-      display: block;
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .logo-short {
-      display: none;
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    nav {
-      display: flex;
-      gap: 32px;
-    }
-
-    nav a {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--nero);
-      text-decoration: none;
-      padding-bottom: 4px;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-
-    nav a:hover {
-      color: var(--blu);
-      border-bottom-color: var(--blu);
-    }
-
-    /* --- HERO / INTESTAZIONE --- */
-    .hero {
-      background: var(--bianco);
-      padding: 72px 0 64px;
-      border-bottom: 1px solid var(--bordo);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: 48px;
-      align-items: end;
-    }
-
-    .route-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 20px;
-      color: var(--nero);
-    }
-
-    .route-pill {
-      display: inline-block;
-      padding: 3px 8px;
-      background: var(--verde);
-      color: var(--bianco);
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 4.1rem);
-      line-height: 1.05;
-      color: var(--nero);
-    }
-
-    .hero-side p {
-      font-size: 1.1rem;
-      color: var(--grigio-testo);
-      border-left: 3px solid var(--blu);
-      padding-left: 20px;
-    }
-
-    /* --- PANNELLO PROTOTIPI (STILE DIRECTORY DI STAZIONE) --- */
-    .prototypes-section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--bordo);
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 32px;
-      padding-bottom: 16px;
-      border-bottom: 2px solid var(--nero);
-    }
-
-    .section-head h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      line-height: 1.1;
-    }
-
-    .section-code {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--grigio-testo);
-      text-transform: uppercase;
-    }
-
-    .directory {
-      background: var(--bianco);
-      border: 1px solid var(--nero);
-    }
-
-    .directory-row {
-      display: grid;
-      grid-template-columns: 88px 1.2fr 1.6fr 48px;
-      align-items: center;
-      gap: 24px;
-      padding: 28px 24px;
-      text-decoration: none;
-      color: var(--nero);
-      border-bottom: 1px solid var(--bordo);
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .directory-row:last-child {
-      border-bottom: none;
-    }
-
-    .directory-row:hover {
-      background-color: var(--nero);
-      color: var(--bianco);
-    }
-
-    .line-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 36px;
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--bianco);
-      background: var(--blu);
-    }
-
-    .directory-row:nth-child(2) .line-badge {
-      background: var(--verde);
-    }
-
-    .directory-row:nth-child(3) .line-badge {
-      background: var(--nero);
-      border: 1px solid var(--bianco);
-    }
-
-    .dir-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .dir-desc {
-      font-size: 0.95rem;
-      color: var(--grigio-testo);
-      transition: color 0.15s ease;
-    }
-
-    .directory-row:hover .dir-desc {
-      color: #CBD2D9;
-    }
-
-    .dir-arrow {
-      font-family: var(--font-mono);
-      font-size: 1.4rem;
-      text-align: right;
-      transition: transform 0.15s ease;
-    }
-
-    .directory-row:hover .dir-arrow {
-      transform: translateX(4px);
-    }
-
-    /* --- PROGETTO --- */
-    .project-section {
-      padding: 80px 0;
-      background: var(--bianco);
-      border-bottom: 1px solid var(--bordo);
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: 4fr 8fr;
-      gap: 48px;
-    }
-
-    .project-sidebar {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--grigio-testo);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .meta-item {
-      padding-top: 12px;
-      border-top: 1px solid var(--bordo);
-    }
-
-    .meta-item strong {
-      display: block;
-      color: var(--nero);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-    }
-
-    .project-body {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .project-body .lead {
-      font-size: 1.25rem;
-      font-weight: 500;
-      color: var(--nero);
-      line-height: 1.5;
-    }
-
-    .project-body p {
-      font-size: 1.02rem;
-      color: var(--grigio-testo);
-      line-height: 1.7;
-    }
-
-    /* --- TEAM (6 MEMBRI) --- */
-    .team-section {
-      padding: 80px 0;
-    }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .member-card {
-      background: var(--bianco);
-      border: 1px solid var(--bordo);
-    }
-
-    .member-photo-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #E2E6EA;
-      overflow: hidden;
-      border-bottom: 1px solid var(--bordo);
-    }
-
-    .member-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .member-meta {
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .member-meta h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--nero);
-    }
-
-    .member-num {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--grigio-testo);
-    }
-
-    /* --- FOOTER --- */
-    footer {
-      background: var(--nero);
-      color: #A0AAB5;
-      border-top: 4px solid var(--blu);
-      padding: 40px 0;
-      font-size: 0.875rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-    }
-
-    .footer-links a {
-      color: var(--bianco);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* --- RESPONSIVE --- */
-    @media (max-width: 900px) {
-      .hero-grid,
-      .project-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .directory-row {
-        grid-template-columns: 64px 1fr 32px;
-        gap: 16px;
-      }
-
-      .dir-desc {
-        grid-column: 1 / -1;
-      }
-
-      .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .logo-long { display: none; }
-      .logo-short { display: block; }
-
-      nav { gap: 18px; }
-      nav a { font-size: 0.78rem; }
-
-      .hero { padding: 48px 0; }
-      .prototypes-section,
-      .project-section,
-      .team-section { padding: 56px 0; }
-
-      .team-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/index-style.css">
 </head>
 <body>
-
-  <div class="transit-bar" aria-hidden="true">
-    <span></span>
-    <span></span>
-  </div>
 
   <header>
     <div class="container nav-bar">
@@ -485,9 +24,11 @@
         <img src="img/logo_short.png" alt="Good Mobility" class="logo-short">
       </a>
       <nav>
+        <a href="#funzioni">Funzioni</a>
         <a href="#prototipi">Prototipi</a>
         <a href="#progetto">Progetto</a>
         <a href="#team">Gruppo</a>
+        <a href="pwa.html" class="btn btn-primary btn-small">Apri l'app</a>
       </nav>
     </div>
   </header>
@@ -497,77 +38,157 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="route-tag">
-            <span class="route-pill">GM</span>
-            <span>Mobilità Pubblica Migliorata</span>
-          </div>
-          <h1>Informazioni chiare, stazioni leggibili, spostamenti migliori.</h1>
-        </div>
-        <div class="hero-side">
-          <p>
-            Good Mobility ripensa l'esperienza del trasporto pubblico integrando segnaletica di stazione, servizi interattivi e strumenti digitali per chi viaggia ogni giorno.
+          <span class="eyebrow"><span class="live-dot"></span>Dati in tempo reale</span>
+          <h1>Il tuo viaggio, <em>chiaro</em> in ogni momento.</h1>
+          <p class="hero-lead">
+            Good Mobility riunisce partenze, ritardi, affollamento delle carrozze e mappe di stazione in un'unica app. Meno attese, meno incertezze, più tempo per te.
           </p>
+          <div class="hero-cta">
+            <a href="pwa.html" class="btn btn-primary">Prova la web app &rarr;</a>
+            <a href="#prototipi" class="btn btn-ghost">Scopri i prototipi</a>
+          </div>
+          <ul class="hero-facts">
+            <li><strong>3</strong>prototipi collegati</li>
+            <li><strong>Live</strong>partenze e ritardi</li>
+            <li><strong>PWA</strong>nessun download</li>
+          </ul>
+        </div>
+
+        <!-- Mockup dell'app (decorativo) -->
+        <div class="phone-wrap" aria-hidden="true">
+          <div class="phone">
+            <div class="screen">
+              <div class="status-bar"><span id="app-clock">--:--</span><span>5G ▮▮▮</span></div>
+              <div class="app-head">
+                <small>Buongiorno</small>
+                <h4>Dove andiamo oggi?</h4>
+                <div class="route-box">
+                  <span class="route-line"></span>
+                  <span class="stop">Milano Cadorna</span>
+                  <span class="stop">Saronno</span>
+                </div>
+              </div>
+              <div class="app-section-title"><span>Prossime partenze</span><span>Tra</span></div>
+              <div class="dep" data-in="3" data-cycle="30">
+                <span class="line-pill">RE1</span>
+                <span><span class="dep-dest">Laveno M. Lago</span><span class="dep-status">In orario</span>
+                  <span class="crowd"><i></i><i></i><i class="mid"></i><i></i><i class="mid"></i></span></span>
+                <span class="dep-right"><span class="dep-time">--:--</span><span class="dep-eta"></span></span>
+              </div>
+              <div class="dep" data-in="11" data-cycle="30">
+                <span class="line-pill r">R22</span>
+                <span><span class="dep-dest">Varese Nord</span><span class="dep-status late">+4 min</span>
+                  <span class="crowd"><i class="mid"></i><i class="full"></i><i class="full"></i><i class="mid"></i></span></span>
+                <span class="dep-right"><span class="dep-time">--:--</span><span class="dep-eta"></span></span>
+              </div>
+              <div class="dep" data-in="24" data-cycle="30">
+                <span class="line-pill">RE1</span>
+                <span><span class="dep-dest">Laveno M. Lago</span><span class="dep-status">In orario</span>
+                  <span class="crowd"><i></i><i></i><i></i><i></i><i></i></span></span>
+                <span class="dep-right"><span class="dep-time">--:--</span><span class="dep-eta"></span></span>
+              </div>
+              <div class="tab-bar"><span class="active">Viaggi</span><span>Mappa</span><span>Stazione</span><span>Profilo</span></div>
+            </div>
+          </div>
+          <div class="float-card float-a"><span class="float-icon">✓</span><span><strong>Carrozza 4 libera</strong>Sali in coda al treno</span></div>
+          <div class="float-card float-b"><span class="float-icon">↗</span><span><strong>Binario 3</strong>2 min a piedi</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNZIONI -->
+    <section id="funzioni" class="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Funzioni</span>
+          <h2>Tutto quello che serve, prima di salire a bordo.</h2>
+          <p>Informazioni coerenti tra tabellone, telefono e stazione, pensate per chi viaggia ogni giorno.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Partenze in tempo reale</h3>
+            <p>Orari, ritardi e soppressioni aggiornati, con alternative suggerite quando il tuo treno non parte.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="5" height="12" rx="1"/><rect x="9.5" y="6" width="5" height="12" rx="1"/><rect x="16" y="6" width="5" height="12" rx="1"/></svg></div>
+            <h3>Affollamento carrozze</h3>
+            <p>Vedi quali carrozze sono libere e posizionati sul marciapiede nel punto giusto.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <h3>Orientamento in stazione</h3>
+            <p>Binari, servizi e punti informativi su una mappa interattiva, accessibile a tutti.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- PROTOTIPI -->
-    <section id="prototipi" class="prototypes-section">
+    <section id="prototipi" class="prototypes">
       <div class="container">
         <div class="section-head">
-          <h2>Prototipi</h2>
-          <span class="section-code">Accesso diretto / 03 moduli</span>
+          <span class="kicker">Prototipi</span>
+          <h2>Tre punti di contatto, un'unica esperienza.</h2>
+          <p>Esplora i prototipi interattivi sviluppati dal gruppo.</p>
         </div>
-
-        <div class="directory">
-          <a href="tabellone.html" class="directory-row">
-            <span class="line-badge">01</span>
-            <span class="dir-title">Prototipo tabellone stazioni</span>
-            <span class="dir-desc">Sistema di visualizzazione orari, binari, ritardi e coincidenze ad alta leggibilità.</span>
-            <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+        <div class="proto-grid">
+          <a href="tabellone/" class="proto-card">
+            <div class="proto-visual" aria-hidden="true">
+              <div class="led">10:42 RE1 2648<br>LAVENO M. LAGO<br><span class="g">IN ORARIO</span></div>
+            </div>
+            <div class="proto-body">
+              <span class="proto-num">01</span>
+              <h3>Tabellone stazioni</h3>
+              <p>Orari, ritardi e affollamento delle carrozze su un indicatore LED ad alta leggibilità.</p>
+              <span class="proto-link">Apri il prototipo &rarr;</span>
+            </div>
           </a>
-
-          <a href="pwa.html" class="directory-row">
-            <span class="line-badge">02</span>
-            <span class="dir-title">Prototipo PWA</span>
-            <span class="dir-desc">Web app mobile per consultare lo stato della rete e orientarsi durante il tragitto.</span>
-            <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+          <a href="pwa.html" class="proto-card">
+            <div class="proto-visual" aria-hidden="true">
+              <div class="mini-phone"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="proto-body">
+              <span class="proto-num">02</span>
+              <h3>Web app (PWA)</h3>
+              <p>App mobile installabile per consultare lo stato della rete e orientarsi durante il tragitto.</p>
+              <span class="proto-link">Apri il prototipo &rarr;</span>
+            </div>
           </a>
-
-          <a href="stazione.html" class="directory-row">
-            <span class="line-badge">03</span>
-            <span class="dir-title">Stazione interattiva</span>
-            <span class="dir-desc">Esplorazione dei punti informativi e dei servizi connessi all'interno della stazione.</span>
-            <span class="dir-arrow" aria-hidden="true">&rarr;</span>
+          <a href="stazione.html" class="proto-card">
+            <div class="proto-visual" aria-hidden="true">
+              <svg class="mini-map" viewBox="0 0 200 110" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+                <rect x="10" y="10" width="180" height="90" rx="10" opacity=".5"/>
+                <path d="M10 40h180M10 70h180" opacity=".8"/>
+                <circle cx="60" cy="55" r="7" fill="#fff"/>
+                <circle cx="140" cy="25" r="5" fill="#fff" opacity=".8"/>
+                <circle cx="120" cy="85" r="5" fill="#fff" opacity=".8"/>
+              </svg>
+            </div>
+            <div class="proto-body">
+              <span class="proto-num">03</span>
+              <h3>Stazione interattiva</h3>
+              <p>Esplorazione dei punti informativi e dei servizi connessi all'interno della stazione.</p>
+              <span class="proto-link">Apri il prototipo &rarr;</span>
+            </div>
           </a>
         </div>
       </div>
     </section>
 
     <!-- PROGETTO -->
-    <section id="progetto" class="project-section">
+    <section id="progetto" class="project">
       <div class="container">
         <div class="section-head">
-          <h2>Il Progetto</h2>
-          <span class="section-code">Contesto &amp; Soluzione</span>
+          <span class="kicker">Il progetto</span>
+          <h2>Perché Good Mobility.</h2>
         </div>
-
         <div class="project-grid">
           <aside class="project-sidebar">
-            <div class="meta-item">
-              <strong>Ambito</strong>
-              Trasporto pubblico e infomobilità
-            </div>
-            <div class="meta-item">
-              <strong>Componenti</strong>
-              Tabellone di stazione, PWA, Stazione interattiva
-            </div>
-            <div class="meta-item">
-              <strong>Gruppo</strong>
-              Good Mobility Group (6 componenti)
-            </div>
+            <div class="meta-item"><strong>Ambito</strong>Trasporto pubblico e infomobilità</div>
+            <div class="meta-item"><strong>Componenti</strong>Tabellone di stazione, PWA, Stazione interattiva</div>
+            <div class="meta-item"><strong>Gruppo</strong>Good Mobility Group (6 componenti)</div>
           </aside>
-
           <div class="project-body">
             <!-- Inserite qui la vostra spiegazione del progetto -->
             <p class="lead">
@@ -585,13 +206,12 @@
     </section>
 
     <!-- TEAM -->
-    <section id="team" class="team-section">
+    <section id="team" class="team">
       <div class="container">
         <div class="section-head">
-          <h2>Il Gruppo</h2>
-          <span class="section-code">06 membri</span>
+          <span class="kicker">Il gruppo</span>
+          <h2>Le persone dietro l'app.</h2>
         </div>
-
         <div class="team-grid">
           <article class="member-card">
             <div class="member-photo-wrap">
@@ -655,21 +275,32 @@
         </div>
       </div>
     </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Pronto a partire? Apri Good Mobility.</h2>
+            <p>Funziona dal browser, si installa sulla schermata Home.</p>
+          </div>
+          <a href="pwa.html" class="btn btn-primary">Apri la web app &rarr;</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
       <p>Copyright &copy; <span id="year">2026</span> Good Mobility Group. Tutti i diritti riservati.</p>
       <div class="footer-links">
-        <a href="tabellone.html">Tabellone stazioni</a>
+        <a href="tabellone/">Tabellone stazioni</a>
         <a href="pwa.html">PWA</a>
         <a href="stazione.html">Stazione interattiva</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="js/index-script.js"></script>
 </body>
 </html>
