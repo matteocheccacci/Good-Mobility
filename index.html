@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Good Mobility</title>
+  <title>Mobilità Pubblica | Good Mobility</title>
 
   <link rel="icon" type="image/png" href="img/icon_1024.png">
   <link rel="apple-touch-icon" href="img/icon_1024.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     @font-face {
@@ -22,27 +22,17 @@
     }
 
     :root {
-      --primary: #345DE3;
-      --primary-hover: #2549c2;
-      --accent: #10815F;
-      --accent-soft: #e7f4ef;
-      --primary-soft: #eef2ff;
+      --blu: #345DE3;
+      --verde: #10815F;
+      --nero: #111315;
+      --grigio-testo: #454C54;
+      --bordo: #D4D8DD;
+      --sfondo: #F5F6F4;
+      --bianco: #FFFFFF;
 
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-
-      --ink: #0f172a;
-      --ink-secondary: #475569;
-      --ink-muted: #64748b;
-
-      --font-display: 'Tenada', 'Inter', system-ui, sans-serif;
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --font-display: 'Tenada', 'IBM Plex Sans', sans-serif;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
     }
 
     * {
@@ -53,36 +43,45 @@
 
     html {
       scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
     }
 
     body {
       font-family: var(--font-sans);
-      color: var(--ink);
-      background-color: var(--bg);
-      line-height: 1.6;
+      background-color: var(--sfondo);
+      color: var(--nero);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Banda superiore bicolore stile segnaletica */
+    .transit-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 6px;
+      width: 100%;
+    }
+
+    .transit-bar span:first-child { background: var(--blu); }
+    .transit-bar span:last-child { background: var(--verde); }
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* --- NAVBAR --- */
+    /* --- HEADER --- */
     header {
+      background: var(--bianco);
+      border-bottom: 2px solid var(--nero);
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
     }
 
     .nav-bar {
-      height: 72px;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -111,288 +110,257 @@
 
     nav {
       display: flex;
-      align-items: center;
       gap: 32px;
     }
 
     nav a {
-      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--nero);
       text-decoration: none;
-      font-size: 0.925rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     nav a:hover {
-      color: var(--primary);
+      color: var(--blu);
+      border-bottom-color: var(--blu);
     }
 
-    /* --- HERO --- */
+    /* --- HERO / INTESTAZIONE --- */
     .hero {
-      padding: 96px 0 80px;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-      background-size: 40px 40px;
-      border-bottom: 1px solid var(--border);
+      background: var(--bianco);
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--bordo);
     }
 
-    .hero-inner {
-      max-width: 780px;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 48px;
+      align-items: end;
     }
 
-    .eyebrow {
+    .route-tag {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      margin-bottom: 24px;
+      gap: 10px;
+      font-family: var(--font-mono);
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-radius: 999px;
-      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+      color: var(--nero);
     }
 
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
+    .route-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      background: var(--verde);
+      color: var(--bianco);
     }
 
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.5vw, 4rem);
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-bottom: 20px;
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      line-height: 1.05;
+      color: var(--nero);
     }
 
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--ink-secondary);
-      max-width: 620px;
-      margin-bottom: 36px;
+    .hero-side p {
+      font-size: 1.1rem;
+      color: var(--grigio-testo);
+      border-left: 3px solid var(--blu);
+      padding-left: 20px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--ink);
-    }
-
-    /* --- SEZIONI COMUNI --- */
-    section {
-      padding: 88px 0;
-    }
-
-    .section-meta {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .section-title {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .section-desc {
-      margin-top: 12px;
-      color: var(--ink-secondary);
-      font-size: 1.025rem;
-      max-width: 600px;
-    }
-
-    /* --- PROTOTIPI --- */
+    /* --- PANNELLO PROTOTIPI (STILE DIRECTORY DI STAZIONE) --- */
     .prototypes-section {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      padding: 72px 0;
+      border-bottom: 1px solid var(--bordo);
     }
 
-    .prototypes-grid {
-      margin-top: 44px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .proto-card {
+    .section-head {
       display: flex;
-      flex-direction: column;
+      align-items: baseline;
       justify-content: space-between;
-      padding: 28px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--nero);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.1;
+    }
+
+    .section-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--grigio-testo);
+      text-transform: uppercase;
+    }
+
+    .directory {
+      background: var(--bianco);
+      border: 1px solid var(--nero);
+    }
+
+    .directory-row {
+      display: grid;
+      grid-template-columns: 88px 1.2fr 1.6fr 48px;
+      align-items: center;
+      gap: 24px;
+      padding: 28px 24px;
       text-decoration: none;
-      color: inherit;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      color: var(--nero);
+      border-bottom: 1px solid var(--bordo);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .proto-card:hover {
-      border-color: var(--primary);
-      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
-      transform: translateY(-2px);
+    .directory-row:last-child {
+      border-bottom: none;
     }
 
-    .proto-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      display: flex;
+    .directory-row:hover {
+      background-color: var(--nero);
+      color: var(--bianco);
+    }
+
+    .line-badge {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 24px;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .proto-card:nth-child(2) .proto-icon {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .proto-card h3 {
-      font-size: 1.125rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .proto-card p {
-      font-size: 0.94rem;
-      color: var(--ink-secondary);
-      margin-bottom: 24px;
-    }
-
-    .proto-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
+      width: 56px;
+      height: 36px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--bianco);
+      background: var(--blu);
     }
 
-    .proto-card:hover .proto-link svg {
-      transform: translateX(3px);
+    .directory-row:nth-child(2) .line-badge {
+      background: var(--verde);
     }
 
-    .proto-link svg {
+    .directory-row:nth-child(3) .line-badge {
+      background: var(--nero);
+      border: 1px solid var(--bianco);
+    }
+
+    .dir-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .dir-desc {
+      font-size: 0.95rem;
+      color: var(--grigio-testo);
+      transition: color 0.15s ease;
+    }
+
+    .directory-row:hover .dir-desc {
+      color: #CBD2D9;
+    }
+
+    .dir-arrow {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      text-align: right;
       transition: transform 0.15s ease;
     }
 
-    /* --- PROGETTO (LAYOUT EDITORIALE A 2 COLONNE) --- */
+    .directory-row:hover .dir-arrow {
+      transform: translateX(4px);
+    }
+
+    /* --- PROGETTO --- */
     .project-section {
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+      padding: 80px 0;
+      background: var(--bianco);
+      border-bottom: 1px solid var(--bordo);
     }
 
-    .project-layout {
+    .project-grid {
       display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 64px;
-      align-items: start;
+      grid-template-columns: 4fr 8fr;
+      gap: 48px;
     }
 
-    .project-heading {
-      position: sticky;
-      top: 104px;
+    .project-sidebar {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--grigio-testo);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .project-content {
+    .meta-item {
+      padding-top: 12px;
+      border-top: 1px solid var(--bordo);
+    }
+
+    .meta-item strong {
+      display: block;
+      color: var(--nero);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .project-body {
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    .project-content p {
-      font-size: 1.05rem;
-      color: var(--ink-secondary);
-      line-height: 1.75;
+    .project-body .lead {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--nero);
+      line-height: 1.5;
     }
 
-    .project-content .lead {
-      font-size: 1.2rem;
-      color: var(--ink);
-      font-weight: 500;
-      line-height: 1.6;
+    .project-body p {
+      font-size: 1.02rem;
+      color: var(--grigio-testo);
+      line-height: 1.7;
     }
 
     /* --- TEAM (6 MEMBRI) --- */
     .team-section {
-      background: var(--surface);
+      padding: 80px 0;
     }
 
     .team-grid {
-      margin-top: 44px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
     .member-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .member-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.06);
+      background: var(--bianco);
+      border: 1px solid var(--bordo);
     }
 
     .member-photo-wrap {
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #e2e8f0;
+      background: #E2E6EA;
       overflow: hidden;
+      border-bottom: 1px solid var(--bordo);
     }
 
     .member-photo {
@@ -403,22 +371,31 @@
       display: block;
     }
 
-    .member-info {
-      padding: 18px 20px;
-      border-top: 1px solid var(--border);
+    .member-meta {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .member-info h3 {
-      font-size: 1.025rem;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
+    .member-meta h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--nero);
+    }
+
+    .member-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--grigio-testo);
     }
 
     /* --- FOOTER --- */
     footer {
-      background: #0f172a;
-      color: #94a3b8;
+      background: var(--nero);
+      color: #A0AAB5;
+      border-top: 4px solid var(--blu);
       padding: 40px 0;
       font-size: 0.875rem;
     }
@@ -428,64 +405,61 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
     }
 
     .footer-links a {
-      color: #cbd5e1;
+      color: var(--bianco);
       text-decoration: none;
-      transition: color 0.15s ease;
     }
 
     .footer-links a:hover {
-      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     /* --- RESPONSIVE --- */
-    @media (max-width: 960px) {
-      .prototypes-grid,
+    @media (max-width: 900px) {
+      .hero-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .directory-row {
+        grid-template-columns: 64px 1fr 32px;
+        gap: 16px;
+      }
+
+      .dir-desc {
+        grid-column: 1 / -1;
+      }
+
       .team-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-
-      .project-layout {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .project-heading {
-        position: static;
       }
     }
 
     @media (max-width: 640px) {
-      .logo-long {
-        display: none;
-      }
+      .logo-long { display: none; }
+      .logo-short { display: block; }
 
-      .logo-short {
-        display: block;
-      }
+      nav { gap: 18px; }
+      nav a { font-size: 0.78rem; }
 
-      nav {
-        gap: 20px;
-      }
+      .hero { padding: 48px 0; }
+      .prototypes-section,
+      .project-section,
+      .team-section { padding: 56px 0; }
 
-      .hero {
-        padding: 64px 0 56px;
-      }
-
-      section {
-        padding: 64px 0;
-      }
-
-      .prototypes-grid,
       .team-grid {
         grid-template-columns: 1fr;
       }
@@ -499,6 +473,11 @@
 </head>
 <body>
 
+  <div class="transit-bar" aria-hidden="true">
+    <span></span>
+    <span></span>
+  </div>
+
   <header>
     <div class="container nav-bar">
       <a href="#" class="logo-link" aria-label="Good Mobility Home">
@@ -508,7 +487,7 @@
       <nav>
         <a href="#prototipi">Prototipi</a>
         <a href="#progetto">Progetto</a>
-        <a href="#team">Team</a>
+        <a href="#team">Gruppo</a>
       </nav>
     </div>
   </header>
@@ -516,20 +495,18 @@
   <main>
     <!-- HERO -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-inner">
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Good Mobility Group
-          </span>
-          <h1>Good Mobility</h1>
-          <p>
-            Soluzioni digitali e interfacce integrate per migliorare l'esperienza dei passeggeri in stazione e lungo il percorso.
-          </p>
-          <div class="hero-actions">
-            <a href="#prototipi" class="btn btn-primary">Esplora i prototipi</a>
-            <a href="#progetto" class="btn btn-secondary">Scopri il progetto</a>
+      <div class="container hero-grid">
+        <div>
+          <div class="route-tag">
+            <span class="route-pill">GM</span>
+            <span>Mobilità Pubblica Migliorata</span>
           </div>
+          <h1>Informazioni chiare, stazioni leggibili, spostamenti migliori.</h1>
+        </div>
+        <div class="hero-side">
+          <p>
+            Good Mobility ripensa l'esperienza del trasporto pubblico integrando segnaletica di stazione, servizi interattivi e strumenti digitali per chi viaggia ogni giorno.
+          </p>
         </div>
       </div>
     </section>
@@ -537,89 +514,70 @@
     <!-- PROTOTIPI -->
     <section id="prototipi" class="prototypes-section">
       <div class="container">
-        <span class="section-meta">Demo interattive</span>
-        <h2 class="section-title">I prototipi del sistema</h2>
-        <p class="section-desc">
-          Tre interfacce progettate per lavorare in sinergia tra infrastruttura fisica e dispositivi personali.
-        </p>
+        <div class="section-head">
+          <h2>Prototipi</h2>
+          <span class="section-code">Accesso diretto / 03 moduli</span>
+        </div>
 
-        <div class="prototypes-grid">
-          <a href="tabellone.html" class="proto-card">
-            <div>
-              <div class="proto-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="20" height="14" rx="2"/>
-                  <line x1="8" y1="21" x2="16" y2="21"/>
-                  <line x1="12" y1="18" x2="12" y2="21"/>
-                  <line x1="6" y1="9" x2="18" y2="9"/>
-                  <line x1="6" y1="13" x2="14" y2="13"/>
-                </svg>
-              </div>
-              <h3>Prototipo tabellone stazioni</h3>
-              <p>Display informativo per la consultazione chiara e immediata di orari, binari e stato del servizio.</p>
-            </div>
-            <span class="proto-link">
-              Apri prototipo
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
+        <div class="directory">
+          <a href="tabellone.html" class="directory-row">
+            <span class="line-badge">01</span>
+            <span class="dir-title">Prototipo tabellone stazioni</span>
+            <span class="dir-desc">Sistema di visualizzazione orari, binari, ritardi e coincidenze ad alta leggibilità.</span>
+            <span class="dir-arrow" aria-hidden="true">&rarr;</span>
           </a>
 
-          <a href="pwa.html" class="proto-card">
-            <div>
-              <div class="proto-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                  <line x1="12" y1="18" x2="12.01" y2="18"/>
-                </svg>
-              </div>
-              <h3>Prototipo PWA</h3>
-              <p>Web app mobile per accompagnare il viaggiatore con aggiornamenti personalizzati e accesso rapido.</p>
-            </div>
-            <span class="proto-link">
-              Apri prototipo
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
+          <a href="pwa.html" class="directory-row">
+            <span class="line-badge">02</span>
+            <span class="dir-title">Prototipo PWA</span>
+            <span class="dir-desc">Web app mobile per consultare lo stato della rete e orientarsi durante il tragitto.</span>
+            <span class="dir-arrow" aria-hidden="true">&rarr;</span>
           </a>
 
-          <a href="stazione.html" class="proto-card">
-            <div>
-              <div class="proto-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-              </div>
-              <h3>Stazione interattiva</h3>
-              <p>Ambiente interattivo per esplorare i punti di contatto e i servizi distribuiti all'interno della stazione.</p>
-            </div>
-            <span class="proto-link">
-              Apri prototipo
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </span>
+          <a href="stazione.html" class="directory-row">
+            <span class="line-badge">03</span>
+            <span class="dir-title">Stazione interattiva</span>
+            <span class="dir-desc">Esplorazione dei punti informativi e dei servizi connessi all'interno della stazione.</span>
+            <span class="dir-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- SPIEGAZIONE DEL PROGETTO -->
+    <!-- PROGETTO -->
     <section id="progetto" class="project-section">
       <div class="container">
-        <div class="project-layout">
-          <div class="project-heading">
-            <span class="section-meta">Il progetto</span>
-            <h2 class="section-title">Obiettivi e visione</h2>
-          </div>
+        <div class="section-head">
+          <h2>Il Progetto</h2>
+          <span class="section-code">Contesto &amp; Soluzione</span>
+        </div>
 
-          <div class="project-content">
-            <!-- Sostituisci i testi qui sotto con la spiegazione del progetto -->
+        <div class="project-grid">
+          <aside class="project-sidebar">
+            <div class="meta-item">
+              <strong>Ambito</strong>
+              Trasporto pubblico e infomobilità
+            </div>
+            <div class="meta-item">
+              <strong>Componenti</strong>
+              Tabellone di stazione, PWA, Stazione interattiva
+            </div>
+            <div class="meta-item">
+              <strong>Gruppo</strong>
+              Good Mobility Group (6 componenti)
+            </div>
+          </aside>
+
+          <div class="project-body">
+            <!-- Inserite qui la vostra spiegazione del progetto -->
             <p class="lead">
-              [Inserire qui l'introduzione sintetica del progetto Good Mobility: qual è il problema affrontato e qual è la proposta di valore.]
+              [Inserire qui l'introduzione al progetto: qual è il problema attuale nella mobilità pubblica e come Good Mobility interviene per migliorarla.]
             </p>
             <p>
-              [Inserire qui la descrizione dettagliata del contesto, della ricerca utente e delle scelte progettuali che hanno guidato lo sviluppo.]
+              [Inserire qui il dettaglio delle criticità rilevate in stazione e a bordo, e il motivo per cui le informazioni frammentate peggiorano l'esperienza dei passeggeri.]
             </p>
             <p>
-              [Inserire qui come il tabellone di stazione, la PWA e la stazione interattiva si integrano in un unico ecosistema coerente.]
+              [Inserire qui come i tre prototipi lavorano insieme per offrire un'esperienza di viaggio coerente, accessibile e immediata.]
             </p>
           </div>
         </div>
@@ -629,17 +587,19 @@
     <!-- TEAM -->
     <section id="team" class="team-section">
       <div class="container">
-        <span class="section-meta">Chi siamo</span>
-        <h2 class="section-title">Il gruppo di lavoro</h2>
-        <p class="section-desc">Le persone dietro la progettazione e lo sviluppo di Good Mobility.</p>
+        <div class="section-head">
+          <h2>Il Gruppo</h2>
+          <span class="section-code">06 membri</span>
+        </div>
 
         <div class="team-grid">
           <article class="member-card">
             <div class="member-photo-wrap">
               <img src="img/membro1.jpg" alt="Nome Cognome 1" class="member-photo">
             </div>
-            <div class="member-info">
+            <div class="member-meta">
               <h3>Nome Cognome 1</h3>
+              <span class="member-num">01</span>
             </div>
           </article>
 
@@ -647,8 +607,9 @@
             <div class="member-photo-wrap">
               <img src="img/membro2.jpg" alt="Nome Cognome 2" class="member-photo">
             </div>
-            <div class="member-info">
+            <div class="member-meta">
               <h3>Nome Cognome 2</h3>
+              <span class="member-num">02</span>
             </div>
           </article>
 
@@ -656,8 +617,9 @@
             <div class="member-photo-wrap">
               <img src="img/membro3.jpg" alt="Nome Cognome 3" class="member-photo">
             </div>
-            <div class="member-info">
+            <div class="member-meta">
               <h3>Nome Cognome 3</h3>
+              <span class="member-num">03</span>
             </div>
           </article>
 
@@ -665,8 +627,9 @@
             <div class="member-photo-wrap">
               <img src="img/membro4.jpg" alt="Nome Cognome 4" class="member-photo">
             </div>
-            <div class="member-info">
+            <div class="member-meta">
               <h3>Nome Cognome 4</h3>
+              <span class="member-num">04</span>
             </div>
           </article>
 
@@ -674,8 +637,9 @@
             <div class="member-photo-wrap">
               <img src="img/membro5.jpg" alt="Nome Cognome 5" class="member-photo">
             </div>
-            <div class="member-info">
+            <div class="member-meta">
               <h3>Nome Cognome 5</h3>
+              <span class="member-num">05</span>
             </div>
           </article>
 
@@ -683,8 +647,9 @@
             <div class="member-photo-wrap">
               <img src="img/membro6.jpg" alt="Nome Cognome 6" class="member-photo">
             </div>
-            <div class="member-info">
+            <div class="member-meta">
               <h3>Nome Cognome 6</h3>
+              <span class="member-num">06</span>
             </div>
           </article>
         </div>
@@ -696,8 +661,8 @@
     <div class="container footer-inner">
       <p>Copyright &copy; <span id="year">2026</span> Good Mobility Group. Tutti i diritti riservati.</p>
       <div class="footer-links">
-        <a href="/tabellone/">Prototipo tabellone stazioni</a>
-        <a href="pwa.html">Prototipo PWA</a>
+        <a href="tabellone.html">Tabellone stazioni</a>
+        <a href="pwa.html">PWA</a>
         <a href="stazione.html">Stazione interattiva</a>
       </div>
     </div>
