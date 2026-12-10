@@ -108,14 +108,14 @@ function line(str,x0,x1,y,color,k=1,o={}){
   else x=x1+1-Math.floor(t/30)%(room+w+16);
   put(s,x,y,ci(color),k,x0,x1);
 }
-// carrozze: blocchi colorati con la fascia dei finestrini spenta, numero sotto; la privacy (arancione) è solo contorno
+// carrozze: blocchi colorati con la fascia dei finestrini spenta, numero sotto; la privacy (arancione) è solo contorno, finestrini compresi
 function cars(list,y,h){
   const n=list.length;if(!n)return;
   const gap=2,cw=Math.floor((W-gap*(n-1))/n),x0=W-(cw*n+gap*(n-1))>>1;
   list.forEach((c,i)=>{const x=x0+i*(cw+gap),v=ci(c),solo=c==='arancione';
     for(let yy=0;yy<h;yy++)for(let xx=0;xx<cw;xx++){
       const corner=(yy===0||yy===h-1)&&(xx===0||xx===cw-1),win=yy>=2&&yy<=4&&xx>1&&xx<cw-2&&xx%4!==1;
-      if(!corner&&(solo?yy===0||yy===h-1||xx===0||xx===cw-1:!win))buf[(y+yy)*W+x+xx]=v}
+      if(!corner&&(solo?yy===0||yy===h-1||xx===0||xx===cw-1||win&&!(yy===3&&xx%4===3):!win))buf[(y+yy)*W+x+xx]=v}
     line(String(i+1),x,x+cw-1,y+h+3,'arancione',1,{align:'c'});
   });
 }
